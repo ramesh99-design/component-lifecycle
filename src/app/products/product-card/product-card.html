@@ -1,0 +1,12 @@
+<div class="card" appCardStyle>
+  <div class="card-header">
+    {{ product.name }}
+  </div>
+  <img [src]="product.imageUrl" class="card-img-top p-2 border" style="height:220px; object-fit:cover;" />
+  <div class="card-body">
+    <button type="button" class="btn btn-primary" style="width:100%;" (click)="onView(product.id)">Details</button>
+  </div>
+  <div class="card-footer text-center text-success">
+    ${{ product.price }}
+  </div>
+</div>

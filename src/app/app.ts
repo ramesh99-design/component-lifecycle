@@ -1,11 +1,14 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { AuthService } from './_services/authservice';
+import { Main } from "./core/main/main";
 
 @Component({
   selector: 'app-root',
+  standalone: true,
+  imports: [CommonModule, Main],
   templateUrl: './app.html',
-  standalone: false,
-  styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('Component-Lifecycle');
+  constructor(private authservice: AuthService) {}
 }

@@ -1,7 +1,24 @@
-import { platformBrowser } from '@angular/platform-browser';
-import { AppModule } from './app/app-module';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { provideRouter } from '@angular/router';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { provideAnimations } from '@angular/platform-browser/animations'; // ✅ Add this
+import { provideToastr } from 'ngx-toastr';
+import { App } from './app/app';
+import { routes } from './app/app.routes';
+import { authInterceptor } from './app/_interceptor/auth.interceptor';
+import { errorInterceptor } from './app/_interceptor/error.interceptor';
 
-platformBrowser().bootstrapModule(AppModule, {
-  
-})
-  .catch(err => console.error(err));
+bootstrapApplication(App, {
+  providers: [
+    provideRouter(routes),
+    provideAnimations(),
+    provideHttpClient(withInterceptors([authInterceptor, errorInterceptor])),
+    provideToastr({
+      closeButton: true,
+      positionClass: 'toast-bottom-right',
+      timeOut: 3000,
+      progressBar: true,
+      preventDuplicates: true,
+    }),
+  ],
+});

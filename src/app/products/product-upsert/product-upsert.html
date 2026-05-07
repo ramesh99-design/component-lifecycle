@@ -1,0 +1,73 @@
+<!-- Loading -->
+<div class="text-center mt-5" *ngIf="isLoading">
+  <div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+  <p class="mt-2">Fetching product details...</p>
+</div>
+
+<!-- Form -->
+<div class="container mt-4" *ngIf="!isLoading">
+  <div class="row justify-content-center">
+    <div class="col-md-7">
+      <div class="border p-4 shadow rounded">
+        <h3 class="mb-4">{{ isEditMode ? 'Edit' : 'Create' }} Product</h3>
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Name</label>
+            <input type="text" class="form-control" formControlName="name" placeholder="Enter product name" />
+            <span class="text-danger small" *ngIf="form.get('name')?.invalid && form.get('name')?.touched">
+              Name is required.
+            </span>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Brand</label>
+            <input type="text" class="form-control" formControlName="brand" placeholder="Enter brand" />
+            <span class="text-danger small" *ngIf="form.get('brand')?.invalid && form.get('brand')?.touched">
+              Brand is required.
+            </span>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Price</label>
+            <input type="number" class="form-control" formControlName="price" placeholder="Enter price" />
+            <span class="text-danger small" *ngIf="form.get('price')?.invalid && form.get('price')?.touched">
+              Price is required.
+            </span>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Image URL</label>
+            <input type="text" class="form-control" formControlName="imageUrl"
+              placeholder="Enter image URL (optional)" />
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label fw-semibold">Manufactured Year</label>
+            <input type="text" class="form-control" formControlName="manufacturedYear" placeholder="e.g. 2024"
+              maxlength="4" />
+            <span class="text-danger small"
+              *ngIf="form.get('manufacturedYear')?.invalid && form.get('manufacturedYear')?.touched">
+              Manufactured Year is required (max 4 digits).
+            </span>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button class="btn btn-success" *ngIf="!isEditMode" type="submit" [disabled]="form.invalid || isSubmitting">
+              {{ isSubmitting ? 'Adding...' : 'Add Product' }}
+            </button>
+            <button class="btn btn-warning" *ngIf="isEditMode" type="submit" [disabled]="form.invalid || isSubmitting">
+              {{ isSubmitting ? 'Updating...' : 'Update Product' }}
+            </button>
+            <button class="btn btn-secondary" type="button" (click)="onBack()">
+              Back
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
